@@ -24,6 +24,21 @@
 <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
+<script>
+  AFRAME.registerComponent('auto-center', {
+    init: function () {
+      this.el.addEventListener('model-loaded', () => {
+        const obj = this.el.getObject3D('mesh');
+        if (!obj) return;
+        const box = new THREE.Box3().setFromObject(obj);
+        const center = box.getCenter(new THREE.Vector3());
+        obj.position.x -= center.x;
+        obj.position.y -= center.y;
+        obj.position.z -= center.z;
+      });
+    }
+  });
+</script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -220,84 +235,109 @@ video{position:fixed!important;top:0!important;left:0!important;width:100%!impor
 
   <a-camera position="0 0 0" look-controls="enabled: false" near="0.001"></a-camera>
 
-  <!-- 26 A-Z Targets (lazy-loaded on first scan to keep mobile memory low) -->
+  <!-- A: Apple (reduce little) -->
   <a-entity mindar-image-target="targetIndex: 0" id="t0">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/apple.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/apple.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- B: Bear (center, size ok) -->
   <a-entity mindar-image-target="targetIndex: 1" id="t1">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/bear.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/bear.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- C: Cat (reduce) -->
   <a-entity mindar-image-target="targetIndex: 2" id="t2">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/cat.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/cat.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- D: Dog (reduce) -->
   <a-entity mindar-image-target="targetIndex: 3" id="t3">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/dog.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/dog.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- E: Elephant (ok) -->
   <a-entity mindar-image-target="targetIndex: 4" id="t4">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/elephant.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/elephant.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- F: Frog (reduce) -->
   <a-entity mindar-image-target="targetIndex: 5" id="t5">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/frog.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/frog.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- G: Giraffe (center, reduce little) -->
   <a-entity mindar-image-target="targetIndex: 6" id="t6">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/giraffe.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/giraffe.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- H: Horse (center, reduce little) -->
   <a-entity mindar-image-target="targetIndex: 7" id="t7">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/horse.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/horse.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- I: Ice Cream (center, reduce) -->
   <a-entity mindar-image-target="targetIndex: 8" id="t8">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/ice cream.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/ice-cream.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- J: Juice (center, size ok) -->
   <a-entity mindar-image-target="targetIndex: 9" id="t9">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/juice.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/juice.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- K: Kangaroo (center, reduce) -->
   <a-entity mindar-image-target="targetIndex: 10" id="t10">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/kangaroo.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/kangaroo.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- L: Lion (reduce little) -->
   <a-entity mindar-image-target="targetIndex: 11" id="t11">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/lion.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/lion.glb" animation-mixer></a-gltf-model>
   </a-entity>
- <a-entity mindar-image-target="targetIndex: 12" id="t12">
-  <a-gltf-model position="0 -0.15 0" rotation="30 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/monkey.glb" animation-mixer></a-gltf-model>
-</a-entity>
+  <!-- M: Monkey (ok) -->
+  <a-entity mindar-image-target="targetIndex: 12" id="t12">
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/monkey.glb" animation-mixer></a-gltf-model>
+  </a-entity>
+  <!-- N: Nest (center, reduce little) -->
   <a-entity mindar-image-target="targetIndex: 13" id="t13">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/nest.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/nest.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
-<a-entity mindar-image-target="targetIndex: 14" id="t14">
-  <a-gltf-model position="0 -0.15 0" rotation="30 0 0" scale="0.25 0.25 0.25" data-src="./assets/models/octopus.glb" animation-mixer></a-gltf-model>
-</a-entity>
+  <!-- O: Octopus (little bit bigger) -->
+  <a-entity mindar-image-target="targetIndex: 14" id="t14">
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.34 0.34 0.34" data-src="./assets/models/octopus.glb" animation-mixer></a-gltf-model>
+  </a-entity>
+  <!-- P: Penguin (center, reduce) -->
   <a-entity mindar-image-target="targetIndex: 15" id="t15">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/penguin.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/penguin.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- Q: Queen (center, size ok) -->
   <a-entity mindar-image-target="targetIndex: 16" id="t16">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/queen.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/queen.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- R: Raccoon (ok) -->
   <a-entity mindar-image-target="targetIndex: 17" id="t17">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/raccoon.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/raccoon.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- S: Sun (center, reduce little) -->
   <a-entity mindar-image-target="targetIndex: 18" id="t18">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/sun.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/sun.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- T: Tiger (center, rotated moving direction, size ok) -->
   <a-entity mindar-image-target="targetIndex: 19" id="t19">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/tiger.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 90 0" scale="0.45 0.45 0.45" data-src="./assets/models/tiger.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- U: Umbrella (center, reduce) -->
   <a-entity mindar-image-target="targetIndex: 20" id="t20">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/umbrella.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/umbrella.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- V: Van (reduce) -->
   <a-entity mindar-image-target="targetIndex: 21" id="t21">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/van.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.28 0.28 0.28" data-src="./assets/models/van.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- W: Whale (ok) -->
   <a-entity mindar-image-target="targetIndex: 22" id="t22">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/whale.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/whale.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- X: Xylophone (reduce little) -->
   <a-entity mindar-image-target="targetIndex: 23" id="t23">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/xylophone.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.38 0.38 0.38" data-src="./assets/models/xylophone.glb" animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- Y: Yak (center, rotated moving direction, reduce) -->
   <a-entity mindar-image-target="targetIndex: 24" id="t24">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/yak.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 90 0" scale="0.28 0.28 0.28" data-src="./assets/models/yak.glb" auto-center animation-mixer></a-gltf-model>
   </a-entity>
+  <!-- Z: Zebra (ok) -->
   <a-entity mindar-image-target="targetIndex: 25" id="t25">
-    <a-gltf-model position="0 0 0.1" rotation="30 0 0" scale="0.5 0.5 0.5" data-src="./assets/models/zebra.glb" animation-mixer></a-gltf-model>
+    <a-gltf-model position="0 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/zebra.glb" animation-mixer></a-gltf-model>
   </a-entity>
 
   <a-entity id="frozen-slot"></a-entity>
