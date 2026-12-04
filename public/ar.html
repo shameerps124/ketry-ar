@@ -29,12 +29,21 @@
     init: function () {
       this.el.addEventListener('model-loaded', () => {
         const obj = this.el.getObject3D('mesh');
-        if (!obj) return;
+        if (!obj || !obj.parent) return;
+
+        const parent = obj.parent;
+        parent.remove(obj);
+
+        obj.position.set(0, 0, 0);
+        obj.updateMatrixWorld(true);
+
         const box = new THREE.Box3().setFromObject(obj);
-        const center = box.getCenter(new THREE.Vector3());
-        obj.position.x -= center.x;
-        obj.position.y -= center.y;
-        obj.position.z -= center.z;
+        if (!box.isEmpty()) {
+          const center = box.getCenter(new THREE.Vector3());
+          obj.position.set(-center.x, -center.y, -center.z);
+        }
+
+        parent.add(obj);
       });
     }
   });
