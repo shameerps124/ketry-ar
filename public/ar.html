@@ -322,7 +322,7 @@ video{position:fixed!important;top:0!important;left:0!important;width:100%!impor
   </a-entity>
   <!-- T: Tiger (center, rotated moving direction, size ok) -->
   <a-entity mindar-image-target="targetIndex: 19" id="t19">
-  <a-gltf-model position="0.25 -0.1 0" rotation="20 0 0" scale="0.40 0.40 0.40" data-src="./assets/models/tiger.glb" auto-center animation-mixer></a-gltf-model>
+  <a-gltf-model position="0.25 -0.1 0" rotation="20 0 0" scale="0.45 0.45 0.45" data-src="./assets/models/tiger.glb" auto-center animation-mixer></a-gltf-model>
 </a-entity>
   <!-- U: Umbrella (center, reduce) -->
   <a-entity mindar-image-target="targetIndex: 20" id="t20">
@@ -383,32 +383,18 @@ const ALPHABET = [
   { letter: 'Z', word: 'Zebra', file: 'zebra' }
 ];
 
-// Single reusable audio player (lighter on mobile memory & reliable on iOS Safari)
+// Single reusable audio player (plays 3 times with a 5-second interval)
 const audioPlayer = new Audio();
-audioPlayer.loop = true;
+audioPlayer.loop = false;
 let audioUnlocked = false;
+let audioTimers = [];
 
-function unlockAudio() {
-  if (audioUnlocked) return;
-  audioUnlocked = true;
-  try {
-    // Unlock audio context on user tap
-    audioPlayer.src = `./assets/audio/${ALPHABET[0].file}.mp3`;
-    audioPlayer.muted = true;
-    const p = audioPlayer.play();
-    if (p !== undefined) {
-      p.then(() => {
-        audioPlayer.pause();
-        audioPlayer.muted = false;
-        audioPlayer.currentTime = 0;
-      }).catch(() => {});
-    }
-  } catch (e) {
-    console.warn('Audio unlock skipped.');
-  }
+function clearAudioTimers() {
+  audioTimers.forEach(id => clearTimeout(id));
+  audioTimers = [];
 }
 
-function playAudio(file) {
+function playOnce(file) {
   try {
     const targetSrc = `./assets/audio/${file}.mp3`;
     if (!audioPlayer.src.endsWith(`/assets/audio/${file}.mp3`)) {
@@ -420,7 +406,21 @@ function playAudio(file) {
   } catch (e) {}
 }
 
+function playAudio(file) {
+  stopAudio();
+  const maxPlays = 3;
+  const gapMs = 5000; // Plays at 0s, 5s, and 10s
+
+  for (let count = 0; count < maxPlays; count++) {
+    const timerId = setTimeout(() => {
+      playOnce(file);
+    }, count * gapMs);
+    audioTimers.push(timerId);
+  }
+}
+
 function stopAudio() {
+  clearAudioTimers();
   try {
     audioPlayer.pause();
     audioPlayer.currentTime = 0;
