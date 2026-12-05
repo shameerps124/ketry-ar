@@ -230,10 +230,11 @@ video{position:fixed!important;top:0!important;left:0!important;width:100%!impor
   </div>
 </div>
 
-<a-scene id="arScene"
+<<a-scene id="arScene"
   mindar-image="imageTargetSrc: ./assets/markers/targets.mind; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.0001; filterBeta: 0.001;"
   color-space="sRGB"
-  renderer="colorManagement: true; physicallyCorrectLights: false; antialias: true;""
+  renderer="colorManagement: true; physicallyCorrectLights: false; antialias: true;"
+  vr-mode-ui="enabled: false"
   device-orientation-permission-ui="enabled: false"
   gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/;"
   embedded
@@ -394,15 +395,20 @@ function clearAudioTimers() {
   audioTimers = [];
 }
 
-function playOnce(file) {
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
   try {
-    const targetSrc = `./assets/audio/${file}.mp3`;
-    if (!audioPlayer.src.endsWith(`/assets/audio/${file}.mp3`)) {
-      audioPlayer.src = targetSrc;
+    audioPlayer.src = `./assets/audio/${ALPHABET[0].file}.mp3`;
+    audioPlayer.muted = true;
+    const p = audioPlayer.play();
+    if (p !== undefined) {
+      p.then(() => {
+        audioPlayer.pause();
+        audioPlayer.muted = false;
+        audioPlayer.currentTime = 0;
+      }).catch(() => {});
     }
-    audioPlayer.muted = false;
-    audioPlayer.currentTime = 0;
-    audioPlayer.play().catch(() => {});
   } catch (e) {}
 }
 
