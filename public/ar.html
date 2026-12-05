@@ -386,6 +386,7 @@ const ALPHABET = [
 
 // Single reusable audio player (plays 3 times with a 5-second interval)
 const audioPlayer = new Audio();
+audioPlayer.preload = 'auto';
 audioPlayer.loop = false;
 let audioUnlocked = false;
 let audioTimers = [];
@@ -399,37 +400,65 @@ function unlockAudio() {
   if (audioUnlocked) return;
   audioUnlocked = true;
   try {
-    audioPlayer.src = `./assets/audio/${ALPHABET[0].file}.mp3`;
-    audioPlayer.muted = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    const unlockPath = encodeURI(`/assets/audio/${ALPHABET[0].file}.mp3`);
+    audioPlayer.src = `.${unlockPath}`;
+    audioPlayer.volume = 0;
+    audioPlayer.muted = false;
     const p = audioPlayer.play();
     if (p !== undefined) {
       p.then(() => {
-        audioPlayer.pause();
-        audioPlayer.muted = false;
-        audioPlayer.currentTime = 0;
-      }).catch(() => {});
+        if (audioPlayer.src.endsWith(unlockPath)) {
+          audioPlayer.pause();
+          if (audioPlayer.readyState > 0) audioPlayer.currentTime = 0;
+        }
+        audioPlayer.volume = 1;
+      }).catch(() => {
+        audioPlayer.volume = 1;
+      });
+    } else {
+      audioPlayer.volume = 1;
     }
+  } catch (e) {
+    audioPlayer.volume = 1;
+  }
+}
+
+function playOnce(file) {
+  try {
+    const encodedPath = encodeURI(`/assets/audio/${file}.mp3`);
+    if (!audioPlayer.src.endsWith(encodedPath)) {
+      audioPlayer.src = `.${encodedPath}`;
+      audioPlayer.load();
+    } else if (audioPlayer.readyState > 0) {
+      audioPlayer.currentTime = 0;
+    }
+    audioPlayer.muted = false;
+    audioPlayer.volume = 1;
+    audioPlayer.play().catch((err) => {
+      console.warn('Audio play blocked or file missing:', file, err);
+    });
   } catch (e) {}
 }
 
 function playAudio(file) {
   stopAudio();
-  const maxPlays = 3;
-  const gapMs = 5000; // Plays at 0s, 5s, and 10s
-
-  for (let count = 0; count < maxPlays; count++) {
-    const timerId = setTimeout(() => {
-      playOnce(file);
-    }, count * gapMs);
-    audioTimers.push(timerId);
-  }
+  playOnce(file); // Play 1 at 0s
+  audioTimers.push(setTimeout(() => playOnce(file), 5000));  // Play 2 at 5s
+  audioTimers.push(setTimeout(() => playOnce(file), 10000)); // Play 3 at 10s
 }
 
 function stopAudio() {
   clearAudioTimers();
   try {
     audioPlayer.pause();
-    audioPlayer.currentTime = 0;
+    if (audioPlayer.readyState > 0) {
+      audioPlayer.currentTime = 0;
+    }
   } catch (e) {}
 }
 
